@@ -1,0 +1,1932 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+
+/* ========================================
+   NEUROSEG AI
+   DESIGN SYSTEM V2.1
+   ======================================== */
+
+:root {
+
+    /* Official color palette */
+
+    --ocean: #003A6C;
+    --jade: #336657;
+    --teal: #7BA1A0;
+    --ivory: #E7E7DB;
+    --champagne: #D8B986;
+
+    /* Supporting colors */
+
+    --white: #F8F8F2;
+    --ink: #142D3B;
+    --deep-jade: #285447;
+
+    /* Typography */
+
+    --font-heading: 'Poppins', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-data: 'Inter', sans-serif;
+
+    /* Border radius */
+
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 22px;
+
+    /* Shadows */
+
+    --shadow-soft: 0 5px 18px rgba(0, 58, 108, 0.07);
+    --shadow-hover: 0 10px 24px rgba(0, 58, 108, 0.13);
+}
+
+
+/* ========================================
+   01. GLOBAL TYPOGRAPHY
+   ======================================== */
+
+.stApp {
+    background: var(--ivory);
+    color: var(--ocean);
+    font-family: var(--font-body);
+}
+
+.stApp p,
+.stApp label,
+.stApp li,
+.stApp button,
+.stApp input {
+    font-family: var(--font-body);
+}
+
+.stApp p,
+.stApp li {
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.7;
+}
+
+.stApp h1,
+.stApp h2,
+.stApp h3,
+.stApp h4 {
+    font-family: var(--font-heading);
+    color: var(--ocean);
+    line-height: 1.3;
+    letter-spacing: -0.6px;
+}
+
+.stApp h1 {
+    font-size: clamp(28px, 3.5vw, 42px);
+    font-weight: 600;
+}
+
+.stApp h2 {
+    font-size: clamp(22px, 2.5vw, 28px);
+    font-weight: 600;
+}
+
+.stApp h3 {
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.stApp h4 {
+    font-size: 17px;
+    font-weight: 500;
+}
+
+[data-testid="stCaptionContainer"] p {
+    color: var(--jade);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   02. MAIN LAYOUT
+   ======================================== */
+
+[data-testid="stMainBlockContainer"] {
+    max-width: 1280px;
+    padding-top: 5rem;
+    padding-bottom: 3rem;
+}
+
+/* Prevent toolbar from covering branding */
+
+[data-testid="stHeader"] {
+    background: var(--ivory);
+}
+
+
+/* ========================================
+   03. SIDEBAR
+   ======================================== */
+
+[data-testid="stSidebar"] {
+    background: var(--white);
+    border-right: 1px solid rgba(51, 102, 87, 0.12);
+}
+
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label {
+    font-family: var(--font-body);
+    color: var(--ocean);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2 {
+    font-family: var(--font-heading);
+    font-size: 23px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+[data-testid="stSidebar"] h3 {
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-weight: 500;
+}
+
+[data-testid="stSidebarNav"] a {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 8px;
+    transition: background 0.2s ease;
+}
+
+[data-testid="stSidebarNav"] a:hover {
+    background: rgba(123, 161, 160, 0.18);
+}
+
+[data-testid="stSidebarNav"] a[aria-current="page"] {
+    background: rgba(123, 161, 160, 0.22);
+    color: var(--ocean);
+    font-weight: 600;
+}
+
+
+/* ========================================
+   04. BRAND HEADER
+   ======================================== */
+
+.neuro-brand-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 12px;
+    padding: 4px 0;
+    margin-bottom: 8px;
+}
+
+.neuro-brand {
+    font-family: var(--font-heading);
+    color: var(--ocean);
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -1.2px;
+    line-height: 1.4;
+}
+
+.neuro-brand span {
+    color: var(--jade);
+}
+
+.neuro-workspace {
+    font-family: var(--font-body);
+    color: var(--jade);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    line-height: 1.5;
+}
+
+
+/* ========================================
+   05. ANIMATED HERO BANNER
+   ======================================== */
+
+.neuro-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+
+    min-height: 290px;
+    padding: 38px 42px;
+    margin-bottom: 8px;
+
+    box-sizing: border-box;
+    border-radius: var(--radius-lg);
+
+    background: linear-gradient(
+        125deg,
+        var(--ocean),
+        var(--deep-jade),
+        var(--ocean)
+    );
+
+    background-size: 200% 200%;
+
+    animation: gradient-flow 15s ease infinite;
+}
+
+.neuro-hero-content {
+    position: relative;
+    z-index: 3;
+    max-width: 65%;
+}
+
+.neuro-eyebrow {
+    color: var(--champagne);
+
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+
+    letter-spacing: 1.8px;
+    line-height: 1.6;
+    margin-bottom: 14px;
+}
+
+.neuro-hero h1 {
+    color: var(--ivory) !important;
+
+    font-family: var(--font-heading);
+    font-size: clamp(32px, 4.2vw, 54px);
+    font-weight: 600;
+
+    line-height: 1.18;
+    letter-spacing: -1.5px;
+
+    margin: 0 0 16px;
+}
+
+.neuro-hero p {
+    color: var(--white) !important;
+
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 400;
+
+    line-height: 1.7;
+    max-width: 470px;
+    margin-bottom: 18px;
+}
+
+.neuro-hero-footer {
+    color: var(--champagne);
+
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+
+    letter-spacing: 1.5px;
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   06. DECORATIVE GLASS SHAPES
+   ======================================== */
+
+/* Glass torus */
+
+.glass-ring {
+    position: absolute;
+    z-index: 0;
+
+    width: 185px;
+    height: 185px;
+
+    top: 12%;
+    right: 9%;
+
+    box-sizing: border-box;
+    border-radius: 50%;
+
+    border: 32px solid rgba(123, 161, 160, 0.65);
+
+    box-shadow:
+        inset 5px 7px 14px rgba(231, 231, 219, 0.65),
+        inset -8px -8px 15px rgba(0, 58, 108, 0.65),
+        8px 16px 30px rgba(0, 0, 0, 0.15);
+
+    animation: float-ring 7s ease-in-out infinite;
+
+    pointer-events: none;
+}
+
+
+/* Glass cube */
+
+.glass-cube {
+    position: absolute;
+    z-index: 1;
+
+    width: 112px;
+    height: 112px;
+
+    right: 7%;
+    bottom: 8%;
+
+    border-radius: 25px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(231, 231, 219, 0.65),
+        rgba(216, 185, 134, 0.35),
+        rgba(123, 161, 160, 0.45)
+    );
+
+    border: 1.5px solid rgba(255, 255, 255, 0.55);
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    box-shadow:
+        inset 5px 5px 12px rgba(255, 255, 255, 0.35),
+        8px 12px 25px rgba(0, 0, 0, 0.15);
+
+    animation: float-cube 9s ease-in-out infinite;
+
+    pointer-events: none;
+}
+
+
+/* Glass sphere */
+
+.glass-sphere {
+    position: absolute;
+    z-index: 0;
+
+    width: 43px;
+    height: 43px;
+
+    top: 16%;
+    right: 32%;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle at 25% 20%,
+        var(--white),
+        var(--champagne) 40%,
+        var(--teal) 80%
+    );
+
+    box-shadow:
+        5px 10px 18px rgba(0, 0, 0, 0.15);
+
+    animation: float-sphere 5s ease-in-out infinite;
+
+    pointer-events: none;
+}
+
+
+/* ========================================
+   07. ANIMATION KEYFRAMES
+   ======================================== */
+
+@keyframes gradient-flow {
+
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes float-ring {
+
+    0%, 100% {
+        transform:
+            translateY(0)
+            rotate(-25deg)
+            scaleY(0.8);
+    }
+
+    50% {
+        transform:
+            translateY(-18px)
+            rotate(20deg)
+            scaleY(0.95);
+    }
+}
+
+@keyframes float-cube {
+
+    0%, 100% {
+        transform: rotate(18deg);
+    }
+
+    50% {
+        transform:
+            translate(-12px, -18px)
+            rotate(45deg);
+    }
+}
+
+@keyframes float-sphere {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(16px);
+    }
+}
+
+
+/* ========================================
+   08. COMPACT THIN GLASS CARDS
+   ======================================== */
+
+.neuro-card-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 220px));
+
+    justify-content: center;
+
+    gap: 18px;
+    margin: 8px 0 12px;
+}
+
+.neuro-glass-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    width: 100%;
+    aspect-ratio: 1 / 1;
+
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 16px;
+    gap: 9px;
+
+    border-radius: var(--radius-md);
+
+    border: 1px solid rgba(255, 255, 255, 0.65);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.30),
+        var(--shadow-soft);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+/* Subtle glass reflection */
+
+.neuro-glass-card::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    pointer-events: none;
+
+    background: linear-gradient(
+        140deg,
+        rgba(255, 255, 255, 0.12),
+        transparent 35%,
+        transparent 80%,
+        rgba(255, 255, 255, 0.08)
+    );
+}
+
+
+/* Card hover animation */
+
+.neuro-glass-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.35),
+        var(--shadow-hover);
+}
+
+
+/* Ocean glass */
+
+.neuro-glass-card.ocean {
+    background: linear-gradient(
+        145deg,
+        rgba(0, 58, 108, 0.97),
+        rgba(0, 58, 108, 0.88)
+    );
+
+    color: #FFFFFF;
+}
+
+
+/* Jade glass */
+
+.neuro-glass-card.jade {
+    background: linear-gradient(
+        145deg,
+        rgba(40, 84, 71, 0.98),
+        rgba(40, 84, 71, 0.94)
+    );
+
+    color: #FFFFFF;
+}
+
+
+/* Champagne glass */
+
+.neuro-glass-card.gold {
+    background: linear-gradient(
+        145deg,
+        rgba(248, 248, 242, 0.85),
+        rgba(216, 185, 134, 0.78)
+    );
+
+    color: var(--ocean);
+}
+
+
+/* ========================================
+   09. CARD CONTENT & SVG ICONS
+   ======================================== */
+
+.neuro-card-icon {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+
+    flex-shrink: 0;
+
+    color: inherit;
+
+    margin-bottom: 4px;
+}
+
+
+/* Base64 SVG image rendering */
+
+.neuro-svg-icon {
+    display: block;
+
+    width: 28px;
+    height: 28px;
+
+    object-fit: contain;
+}
+
+
+/* Card labels */
+
+.neuro-card-label {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+
+    line-height: 1.4;
+
+    color: inherit;
+}
+
+
+/* Card numerical values */
+
+.neuro-card-value {
+    font-family: var(--font-data);
+
+    font-size: clamp(25px, 3vw, 34px);
+    font-weight: 600;
+
+    font-variant-numeric: tabular-nums;
+
+    letter-spacing: -0.9px;
+    line-height: 1.2;
+
+    color: inherit;
+}
+
+
+/* Card descriptions */
+
+.neuro-card-description {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 400;
+
+    line-height: 1.5;
+
+    color: inherit;
+}
+
+
+/* ========================================
+   10. NATIVE STREAMLIT METRICS
+   ======================================== */
+
+[data-testid="stMetric"] {
+    background: var(--white);
+
+    border: 1px solid rgba(51, 102, 87, 0.15);
+    border-radius: var(--radius-md);
+
+    padding: 18px;
+    text-align: center;
+
+    box-shadow: var(--shadow-soft);
+}
+
+[data-testid="stMetricLabel"] {
+    display: flex;
+
+    justify-content: center;
+    text-align: center;
+}
+
+[data-testid="stMetricLabel"] p {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+[data-testid="stMetricValue"] {
+    font-family: var(--font-data);
+
+    font-size: 28px;
+    font-weight: 600;
+
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.7px;
+
+    color: var(--ocean);
+    text-align: center;
+}
+
+
+/* ========================================
+   11. BUTTONS
+   ======================================== */
+
+.stButton > button,
+.stDownloadButton > button {
+
+    background: var(--ocean);
+    color: var(--white);
+
+    border: 1px solid var(--ocean);
+    border-radius: var(--radius-sm);
+
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+
+    padding: 0.65rem 1.3rem;
+
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease;
+}
+
+.stButton > button p,
+.stDownloadButton > button p {
+    color: inherit;
+    font-weight: 600;
+}
+
+.stButton > button:hover,
+.stDownloadButton > button:hover {
+
+    background: var(--jade);
+    color: var(--white);
+
+    border-color: var(--jade);
+
+    transform: translateY(-2px);
+}
+
+.stButton > button:focus-visible,
+.stDownloadButton > button:focus-visible {
+
+    outline: 3px solid var(--ocean);
+    outline-offset: 3px;
+}
+
+.stButton > button:disabled,
+.stDownloadButton > button:disabled {
+
+    background: #C7D3D0;
+    color: var(--ink);
+
+    border-color: #C7D3D0;
+
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* ========================================
+   12. FILE UPLOADER
+   ======================================== */
+
+[data-testid="stFileUploaderDropzone"] {
+
+    background: var(--white);
+
+    border: 1.5px dashed var(--jade);
+    border-radius: var(--radius-md);
+
+    padding: 24px;
+}
+
+[data-testid="stFileUploaderDropzone"] small {
+
+    color: var(--jade);
+
+    font-family: var(--font-body);
+    font-size: 12px;
+}
+
+
+/* ========================================
+   13. EXPANDERS & DATA CONTAINERS
+   ======================================== */
+
+[data-testid="stExpander"] {
+
+    background: var(--white);
+
+    border: 1px solid rgba(51, 102, 87, 0.15);
+    border-radius: var(--radius-sm);
+}
+
+[data-testid="stDataFrame"] {
+
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+
+/* ========================================
+   14. RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 900px) {
+
+    .neuro-hero {
+        padding: 30px;
+        min-height: 270px;
+    }
+
+    .neuro-hero-content {
+        max-width: 70%;
+    }
+
+    .glass-ring {
+        width: 145px;
+        height: 145px;
+        border-width: 25px;
+    }
+
+    .glass-cube {
+        width: 85px;
+        height: 85px;
+    }
+
+    .neuro-card-grid {
+        gap: 12px;
+    }
+
+    .neuro-glass-card {
+        padding: 12px;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    [data-testid="stMainBlockContainer"] {
+        padding-top: 5rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .neuro-brand {
+        font-size: 22px;
+    }
+
+    .neuro-workspace {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .neuro-hero {
+        padding: 24px;
+        min-height: 260px;
+    }
+
+    .neuro-hero-content {
+        max-width: 100%;
+    }
+
+    .neuro-hero h1 {
+        font-size: 32px;
+    }
+
+    .neuro-hero p {
+        font-size: 14px;
+    }
+
+    .neuro-eyebrow,
+    .neuro-hero-footer {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    /* Keep decorations away from text */
+
+    .glass-ring,
+    .glass-cube,
+    .glass-sphere {
+        opacity: 0.15;
+    }
+
+    .neuro-card-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 200px));
+
+        gap: 12px;
+    }
+
+    .neuro-glass-card {
+        padding: 12px;
+        gap: 7px;
+    }
+
+    .neuro-card-label {
+        font-size: 13px;
+    }
+
+    .neuro-card-value {
+        font-size: 25px;
+    }
+
+    .neuro-card-description {
+        font-size: 12px;
+    }
+
+    /* Center the last card if the count is odd */
+
+    .neuro-glass-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        max-width: 200px;
+        justify-self: center;
+    }
+}
+
+
+@media (max-width: 380px) {
+
+    .neuro-card-grid {
+
+        grid-template-columns:
+            minmax(0, 220px);
+    }
+
+    .neuro-glass-card:last-child:nth-child(odd) {
+        max-width: 220px;
+    }
+}
+
+
+/* ========================================
+   15. ACCESSIBILITY
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .neuro-hero,
+    .glass-ring,
+    .glass-cube,
+    .glass-sphere {
+
+        animation: none !important;
+    }
+
+    .neuro-glass-card,
+    .stButton > button,
+    .stDownloadButton > button {
+
+        transition: none !important;
+    }
+
+    .neuro-glass-card:hover,
+    .stButton > button:hover,
+    .stDownloadButton > button:hover {
+
+        transform: none !important;
+    }
+}
+
+/* ========================================
+   16. CUSTOM SIDEBAR BRANDING
+   ======================================== */
+
+.neuro-sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px 0 18px;
+    margin-bottom: 8px;
+
+    border-bottom: 1px solid
+        rgba(51, 102, 87, 0.20);
+}
+
+.neuro-sidebar-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+
+    background: linear-gradient(
+        145deg,
+        var(--ocean),
+        var(--jade)
+    );
+
+    color: var(--white);
+
+    border-radius: 12px;
+
+    font-family: var(--font-heading);
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.neuro-sidebar-title {
+    font-family: var(--font-heading);
+
+    font-size: 22px;
+    font-weight: 600;
+
+    letter-spacing: -1px;
+    line-height: 1.3;
+
+    color: var(--ocean);
+}
+
+.neuro-sidebar-title span {
+    color: var(--jade);
+}
+
+.neuro-sidebar-subtitle {
+    font-family: var(--font-body);
+
+    font-size: 11px;
+    font-weight: 400;
+
+    color: var(--jade);
+}
+
+
+/* ========================================
+   17. MODEL SPECIFICATIONS
+   ======================================== */
+
+.neuro-sidebar-section {
+    padding: 18px 0;
+
+    border-top: 1px solid
+        rgba(51, 102, 87, 0.20);
+
+    border-bottom: 1px solid
+        rgba(51, 102, 87, 0.20);
+}
+
+.neuro-sidebar-heading {
+    font-family: var(--font-body);
+
+    font-size: 10px;
+    font-weight: 600;
+
+    letter-spacing: 1.5px;
+
+    color: var(--jade);
+
+    margin-bottom: 18px;
+}
+
+.neuro-spec-row {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 14px;
+
+    font-family: var(--font-body);
+    font-size: 13px;
+}
+
+.neuro-spec-row:last-child {
+    margin-bottom: 0;
+}
+
+.neuro-spec-row span {
+    color: var(--jade);
+}
+
+.neuro-spec-row strong {
+    color: var(--ocean);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ========================================
+   18. RESEARCH NOTICE
+   ======================================== */
+
+.neuro-sidebar-notice {
+    margin-top: 20px;
+    padding: 16px;
+
+    background: rgba(123, 161, 160, 0.12);
+
+    border: 1px solid
+        rgba(51, 102, 87, 0.15);
+
+    border-radius: 12px;
+}
+
+.neuro-sidebar-notice strong {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+
+    color: var(--jade);
+}
+
+.neuro-sidebar-notice p {
+    font-family: var(--font-body);
+
+    font-size: 12px !important;
+    line-height: 1.7 !important;
+
+    color: var(--ocean);
+
+    margin: 8px 0 0;
+}
+
+.neuro-sidebar-footer {
+    margin-top: 22px;
+
+    text-align: center;
+
+    font-family: var(--font-body);
+
+    font-size: 9px;
+    font-weight: 500;
+
+    letter-spacing: 1.2px;
+
+    color: var(--jade);
+}
+
+/* ========================================
+   19. ANALYSIS SECTION HEADER
+   ======================================== */
+
+.neuro-section-header {
+    margin-top: 24px;
+    margin-bottom: 12px;
+}
+
+.neuro-section-eyebrow {
+    font-family: var(--font-body);
+
+    font-size: 11px;
+    font-weight: 600;
+
+    letter-spacing: 1.5px;
+
+    color: var(--jade);
+
+    margin-bottom: 8px;
+}
+
+.neuro-section-header h2 {
+    font-family: var(--font-heading);
+
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 600;
+
+    color: var(--ocean);
+
+    letter-spacing: -0.8px;
+
+    margin-bottom: 8px;
+}
+
+.neuro-section-header p {
+    color: var(--jade);
+
+    font-family: var(--font-body);
+    font-size: 14px;
+
+    line-height: 1.7;
+}
+
+
+/* ========================================
+   20. MRI VISUALIZATION HEADERS
+   ======================================== */
+
+.neuro-image-header {
+    padding: 4px 0 8px;
+}
+
+.neuro-image-category {
+    font-family: var(--font-body);
+
+    font-size: 10px;
+    font-weight: 600;
+
+    letter-spacing: 1.4px;
+
+    color: var(--jade);
+
+    margin-bottom: 8px;
+}
+
+.neuro-image-title {
+    font-family: var(--font-heading);
+
+    font-size: 17px;
+    font-weight: 500;
+
+    color: var(--ocean);
+}
+
+
+/* ========================================
+   21. ANALYSIS IMAGE STYLING
+   ======================================== */
+
+[data-testid="stImage"] img {
+
+    border-radius: 12px;
+
+    object-fit: contain;
+}
+
+[data-testid="stImage"] {
+
+    overflow: hidden;
+}
+
+
+/* ========================================
+   22. ANALYSIS CONTAINERS
+   ======================================== */
+
+[data-testid="stVerticalBlockBorderWrapper"] {
+
+    border-radius: var(--radius-md);
+
+}
+
+/* ========================================
+   23. PROBABILITY MAP LEGEND
+   ======================================== */
+
+.neuro-heatmap-legend {
+    width: 100%;
+    margin-top: 16px;
+    margin-bottom: 12px;
+}
+
+.neuro-heatmap-gradient {
+    height: 10px;
+
+    border-radius: 6px;
+
+    background: linear-gradient(
+        to right,
+        #000080 0%,
+        #0000FF 12.5%,
+        #00FFFF 37.5%,
+        #80FF80 50%,
+        #FFFF00 62.5%,
+        #FF0000 87.5%,
+        #800000 100%
+    );
+}
+
+.neuro-heatmap-labels {
+    display: flex;
+    justify-content: space-between;
+
+    margin-top: 8px;
+
+    font-family: var(--font-data);
+    font-size: 11px;
+    font-weight: 500;
+
+    color: var(--jade);
+
+    font-variant-numeric: tabular-nums;
+}
+
+/* ========================================
+   24. APPLICATION FOOTER
+   ======================================== */
+
+.neuro-app-footer {
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 30px 16px 16px;
+
+    gap: 6px;
+}
+
+.neuro-footer-brand {
+
+    font-family: var(--font-heading);
+
+    font-size: 24px;
+    font-weight: 600;
+
+    letter-spacing: -1px;
+
+    color: var(--ocean);
+}
+
+.neuro-footer-brand span {
+
+    color: var(--jade);
+}
+
+.neuro-footer-description {
+
+    font-family: var(--font-body);
+
+    font-size: 12px;
+    font-weight: 400;
+
+    color: var(--jade);
+}
+
+.neuro-footer-version {
+
+    font-family: var(--font-body);
+
+    font-size: 10px;
+    font-weight: 500;
+
+    letter-spacing: 1.5px;
+
+    color: var(--jade);
+
+    margin-top: 8px;
+}
+
+/* ========================================
+   25. DEVELOPER CREDITS
+   ======================================== */
+
+.neuro-footer-credit {
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--jade);
+    margin-top: 20px;
+}
+
+.neuro-footer-author {
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.4px;
+    color: var(--ocean);
+}
+
+.neuro-footer-student {
+    font-family: var(--font-data);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    color: var(--jade);
+}
+
+.neuro-footer-university {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.7;
+    color: var(--jade);
+    margin-top: 4px;
+}
+
+.neuro-footer-version {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(51, 102, 87, 0.20);
+}
+
+/* ========================================
+   26. PROJECT WORKFLOW
+   ======================================== */
+
+.neuro-workflow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    max-width: 760px;
+
+    margin: 24px auto;
+}
+
+.neuro-workflow-step {
+    display: flex;
+    align-items: center;
+
+    gap: 24px;
+    width: 100%;
+
+    padding: 24px;
+    box-sizing: border-box;
+
+    background: linear-gradient(
+        135deg,
+        rgba(248, 248, 242, 0.95),
+        rgba(123, 161, 160, 0.12)
+    );
+
+    border: 1px solid rgba(51, 102, 87, 0.15);
+    border-radius: var(--radius-md);
+
+    box-shadow: var(--shadow-soft);
+
+    transition: transform 0.25s ease;
+}
+
+.neuro-workflow-step:hover {
+    transform: translateY(-3px);
+}
+
+.neuro-workflow-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+
+    border-radius: 14px;
+
+    background: linear-gradient(
+        145deg,
+        var(--ocean),
+        var(--jade)
+    );
+
+    color: var(--white);
+
+    font-family: var(--font-data);
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.neuro-workflow-title {
+    font-family: var(--font-heading);
+    font-size: 17px;
+    font-weight: 600;
+
+    color: var(--ocean);
+
+    margin-bottom: 6px;
+}
+
+.neuro-workflow-description {
+    font-family: var(--font-body);
+    font-size: 13px;
+    line-height: 1.7;
+
+    color: var(--jade);
+}
+
+.neuro-workflow-arrow {
+    color: var(--jade);
+
+    font-size: 24px;
+    font-weight: 400;
+
+    padding: 6px;
+}
+
+
+/* ========================================
+   27. DEVELOPER PROFILE
+   ======================================== */
+
+.neuro-developer-profile {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 36px 24px;
+    gap: 10px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(248, 248, 242, 0.9),
+        rgba(123, 161, 160, 0.16)
+    );
+
+    border: 1px solid rgba(51, 102, 87, 0.15);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-soft);
+}
+
+.neuro-developer-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100px;
+    height: 100px;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        145deg,
+        var(--ocean),
+        var(--jade)
+    );
+
+    color: var(--white);
+
+    font-family: var(--font-heading);
+    font-size: 32px;
+    font-weight: 600;
+
+    margin-bottom: 10px;
+
+    box-shadow: var(--shadow-soft);
+}
+
+.neuro-developer-role {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+
+    letter-spacing: 2px;
+
+    color: var(--jade);
+}
+
+.neuro-developer-name {
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: 600;
+
+    color: var(--ocean);
+}
+
+.neuro-developer-id {
+    font-family: var(--font-data);
+    font-size: 15px;
+
+    letter-spacing: 2px;
+
+    color: var(--jade);
+}
+
+.neuro-developer-institution {
+    font-family: var(--font-body);
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    color: var(--jade);
+}
+
+
+/* ========================================
+   28. ABOUT PAGE RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 600px) {
+
+    .neuro-workflow-step {
+        padding: 16px;
+        gap: 14px;
+    }
+
+    .neuro-workflow-number {
+        width: 44px;
+        height: 44px;
+        font-size: 17px;
+    }
+
+    .neuro-workflow-title {
+        font-size: 15px;
+    }
+
+    .neuro-developer-name {
+        font-size: 23px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .neuro-workflow-step {
+        transition: none;
+    }
+
+    .neuro-workflow-step:hover {
+        transform: none;
+    }
+}
+
+/* ========================================
+   29. HUMAN-READABLE SUMMARY CARD
+======================================== */
+
+.neuro-summary-card {
+    position: relative;
+    padding: 32px;
+    margin: 16px 0;
+    border-radius: 22px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(248, 248, 242, 0.95),
+        rgba(123, 161, 160, 0.12)
+    );
+
+    border: 1px solid rgba(123, 161, 160, 0.35);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-soft);
+}
+
+.neuro-summary-header {
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(51, 102, 87, 0.18);
+}
+
+.neuro-summary-eyebrow {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    color: var(--jade);
+    margin-bottom: 8px;
+}
+
+.neuro-summary-header h3 {
+    font-family: var(--font-heading);
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--ocean);
+    margin: 0 0 8px;
+}
+
+.neuro-summary-card p {
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--ink);
+    margin: 6px 0;
+}
+
+.neuro-summary-section {
+    margin-top: 24px;
+}
+
+.neuro-summary-section h4 {
+    font-family: var(--font-heading);
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--ocean);
+    margin-bottom: 10px;
+}
+
+
+/* ========================================
+   30. PREDICTED AREA VISUALIZATION
+======================================== */
+
+.neuro-summary-area {
+    margin: 24px 0;
+    padding: 24px;
+    border-radius: 16px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(231, 231, 219, 0.85),
+        rgba(123, 161, 160, 0.20)
+    );
+
+    border: 1px solid rgba(123, 161, 160, 0.30);
+}
+
+.neuro-summary-value {
+    font-family: var(--font-data);
+    font-size: clamp(32px, 5vw, 46px);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--ocean);
+    line-height: 1.2;
+}
+
+.neuro-summary-label {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--jade);
+    margin-top: 8px;
+}
+
+.neuro-summary-progress {
+    width: 100%;
+    height: 10px;
+    background: rgba(123, 161, 160, 0.25);
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 18px 0 12px;
+}
+
+.neuro-summary-progress-fill {
+    height: 100%;
+    max-width: 100%;
+    background: linear-gradient(
+        90deg,
+        var(--ocean),
+        var(--jade)
+    );
+    border-radius: 20px;
+    transition: width 0.6s ease;
+}
+
+
+/* ========================================
+   31. PIXEL EDUCATION COMPONENT
+======================================== */
+
+.neuro-pixel-education {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+
+    padding: 24px;
+    border-radius: 16px;
+
+    background: rgba(248, 248, 242, 0.65);
+    border: 1px solid rgba(123, 161, 160, 0.25);
+}
+
+.neuro-pixel-visual {
+    flex: 0 0 144px;
+}
+
+.neuro-pixel-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 3px;
+    width: 144px;
+}
+
+.neuro-pixel {
+    aspect-ratio: 1 / 1;
+    border-radius: 3px;
+    background: rgba(123, 161, 160, 0.65);
+    transition: transform 0.2s ease;
+}
+
+.neuro-pixel.highlighted {
+    background: #C95757;
+}
+
+.neuro-pixel:hover {
+    transform: scale(1.15);
+}
+
+.neuro-pixel-caption {
+    font-family: var(--font-body);
+    font-size: 11px;
+    color: var(--jade);
+    text-align: center;
+    margin-top: 10px;
+}
+
+.neuro-pixel-explanation {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* ========================================
+   32. VISUALIZATION GUIDE
+======================================== */
+
+.neuro-summary-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.neuro-summary-legend-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+
+    padding: 16px;
+    border-radius: 12px;
+
+    background: rgba(248, 248, 242, 0.70);
+    border: 1px solid rgba(123, 161, 160, 0.20);
+}
+
+.neuro-summary-legend-item strong {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ocean);
+}
+
+.neuro-summary-legend-item p {
+    font-size: 13px;
+    margin: 4px 0 0;
+}
+
+.neuro-legend-red,
+.neuro-legend-mask,
+.neuro-legend-heatmap {
+    display: block;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    margin-top: 3px;
+}
+
+.neuro-legend-red {
+    background: #C95757;
+}
+
+.neuro-legend-mask {
+    background: linear-gradient(
+        135deg,
+        #FFFFFF 50%,
+        #142D3B 50%
+    );
+
+    border: 1px solid rgba(0, 58, 108, 0.15);
+}
+
+.neuro-legend-heatmap {
+    background: linear-gradient(
+        135deg,
+        #000080,
+        #0000FF,
+        #00FFFF,
+        #00FF00,
+        #FFFF00,
+        #FF0000
+    );
+}
+
+
+/* ========================================
+   33. RESPONSIBLE INTERPRETATION
+======================================== */
+
+.neuro-summary-notice {
+    margin-top: 28px;
+    padding: 20px;
+    border-radius: 12px;
+
+    background: rgba(216, 185, 134, 0.18);
+    border-left: 4px solid var(--champagne);
+}
+
+.neuro-summary-notice strong {
+    font-family: var(--font-heading);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ocean);
+}
+
+.neuro-summary-notice p {
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   34. SUMMARY RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 600px) {
+
+    .neuro-summary-card {
+        padding: 20px;
+    }
+
+    .neuro-summary-header h3 {
+        font-size: 22px;
+    }
+
+    .neuro-summary-area {
+        padding: 18px;
+    }
+
+    .neuro-pixel-education {
+        flex-direction: column;
+        gap: 16px;
+        padding: 18px;
+    }
+
+    .neuro-pixel-visual {
+        flex: none;
+    }
+
+    .neuro-summary-legend-item {
+        padding: 12px;
+    }
+
+    .neuro-summary-notice {
+        padding: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .neuro-pixel,
+    .neuro-summary-progress-fill {
+        transition: none;
+    }
+
+    .neuro-pixel:hover {
+        transform: none;
+    }
+}

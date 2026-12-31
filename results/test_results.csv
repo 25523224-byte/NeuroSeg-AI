@@ -1,0 +1,12 @@
+Metric,Value
+Dice Score,0.6567335837814852
+IoU,0.48890791569872133
+Precision,0.8033951471537039
+Recall,0.5553527156192508
+Pixel Accuracy,0.9920768533798453
+Positive Slice Dice,0.5726358287119089
+Positive Slice IoU,0.47333703750034584
+Negative Slice FP Rate,0.1513353115727003
+Positive Slices,224.0
+Negative Slices,337.0
+False Positive Slices,51.0

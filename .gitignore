@@ -1,0 +1,65 @@
+# ========================================
+# NEUROSEG AI - GITIGNORE
+# ========================================
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Local backup files
+app_backup.py
+*.bak
+*.tmp
+
+# IDE and editor settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local modernization tooling
+.github/modernize/
+
+# Local datasets and MRI uploads
+data/
+dataset/
+datasets/
+uploads/
+test_samples/
+*.tif
+*.tiff
+*.dcm
+*.nii
+*.nii.gz
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Logs
+*.log
+
+# Packaging artifacts
+build/
+dist/
+*.egg-info/
+
+# Pending redistribution review
+models/best_model.pth
+assets/segmentation_results.png
